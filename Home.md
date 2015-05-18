@@ -1,10 +1,10 @@
-Welcome to the BREX-JavaClient documentation pages. For those who need a jump-start, find below the unit-tests. 
+Welcome to the BREX-JavaClient documentation pages. For those who need a jump-start - see the unit-tests: 
+---
 
-
-import static org.junit.Assert.*;
-import io.brex.RestAPI.Client.*;
-import io.brex.RestAPI.Client.Model.*;
-import io.brex.RestAPI.Client.Tools.*;
+import static org.junit.Assert.\*;  
+import io.brex.RestAPI.Client.\*;  
+import io.brex.RestAPI.Client.Model.\*;  
+import io.brex.RestAPI.Client.Tools.\*;  
 
 public class AllTests {
 
@@ -14,11 +14,6 @@ public class AllTests {
 	protected static String k360id = "77A5AD48BBB33E5E3A397FFC920C3885";
 	
 	protected static IProductService pService = new ProductService(Config);
-	
-	@org.junit.Test
-	public void JUnitSelftest() {		
-		assertEquals(1, 1);
-	}
 	
 	@org.junit.Test
     public void CompanySearchByCountryAndRegistrationNumber()
