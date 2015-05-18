@@ -1,6 +1,7 @@
 Welcome to the BREX-JavaClient documentation pages. For those who need a jump-start - see the unit-tests: 
 ---
 
+
 import static org.junit.Assert.\*;  
 import io.brex.RestAPI.Client.\*;  
 import io.brex.RestAPI.Client.Model.\*;  
@@ -10,15 +11,19 @@ public class AllTests {
 
 	protected static BrexConfig Config = new BrexConfig()
 		.readKeyFrom( "user_key.txt" ); // use defaults aside from key
-	protected static ICompanyService Service = new CompanyService(Config);
-	protected static String k360id = "77A5AD48BBB33E5E3A397FFC920C3885";
 	
+	// https://api.brex.io/docs/v1-company.json
+	protected static ICompanyService cService = new CompanyService(Config);	
+	
+	//  https://api.brex.io/docs/v1-product.json
 	protected static IProductService pService = new ProductService(Config);
 	
+	protected static String k360id = "77A5AD48BBB33E5E3A397FFC920C3885";
+		
 	@org.junit.Test
     public void CompanySearchByCountryAndRegistrationNumber()
     {
-        Company[] companies = Service.companyRegnumSearch("AT", "375714x");
+        Company[] companies = cService.companyRegnumSearch("AT", "375714x");
         assertTrue(companies[0].getName().startsWith("360kompany"));
     }
 
@@ -26,7 +31,7 @@ public class AllTests {
     public void CompanySearchByCountryAndName()
     {
 		GeneralSearchQO gq = new GeneralSearchQO(); gq.Name = "360kompany";
-        Company[] companies = Service.companyGeneralSearch("AT", gq) ;  
+        Company[] companies = cService.companyGeneralSearch("AT", gq) ;  
         assertTrue(companies[0].getRegistrationNumber().startsWith("375714x"));
     }
 	
@@ -34,14 +39,14 @@ public class AllTests {
     public void CompanySearchByCountry_NameAndRegistrationNumber()
     {		
 		GeneralSearchQO gq = new GeneralSearchQO(); gq.Number = "HRB42243 MÜNCHEN";
-		Company[] companies = Service.companyGeneralSearch("DE", gq) ;  
+		Company[] companies = cService.companyGeneralSearch("DE", gq) ;  
 		assertTrue(companies[0].getName().startsWith("Bayerische Motoren Werke Aktiengesellschaft"));
     }
 
 	@org.junit.Test
     public void CompanyFullCompanyDetails()
     {
-        Company found = Service.companyIdSearch(k360id, "full");
+        Company found = cService.companyIdSearch(k360id, "full");
         assertTrue( found.getStatus().equals("LIVE") );
         assertTrue( found.getDateOfIncorporation().equals("2012-02-09") );
         assertTrue( found.getExtraData().get("email").startsWith("redcarpet@kompany.com") );
@@ -52,7 +57,7 @@ public class AllTests {
 	@org.junit.Test( expected = Exception.class )
     public void CompanyAnnouncementsWithPublicSandboxKey()
     {
-        Announcement[] found = Service.companyAnnouncementSearch(k360id);
+        Announcement[] found = cService.companyAnnouncementSearch(k360id);
     }
 	
 	// import javax.ws.rs.NotFoundException;
