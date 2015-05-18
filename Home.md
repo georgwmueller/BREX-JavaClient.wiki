@@ -12,10 +12,10 @@ public class AllTests {
 	protected static BrexConfig Config = new BrexConfig()
 		.readKeyFrom( "user_key.txt" ); // use defaults aside from key
 	
-	// https://api.brex.io/docs/v1-company.json
+// <https://api.brex.io/docs/v1-company.json>  
 	protected static ICompanyService cService = new CompanyService(Config);	
 	
-	//  https://api.brex.io/docs/v1-product.json
+//  <https://api.brex.io/docs/v1-product.json>  
 	protected static IProductService pService = new ProductService(Config);
 	
 	protected static String k360id = "77A5AD48BBB33E5E3A397FFC920C3885";
